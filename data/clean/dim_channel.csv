@@ -1,0 +1,6 @@
+channel_id,channel_name,channel_group,commission_pct
+1,Online TA,OTA,18.0
+2,Direct,Direct,0.0
+3,Corporate,B2B,8.0
+4,Offline TA/TO,B2B,12.0
+5,GDS,B2B,10.0

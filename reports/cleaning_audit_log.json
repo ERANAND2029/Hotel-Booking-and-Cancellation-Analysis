@@ -1,0 +1,29 @@
+{
+  "fact_raw_rows": 51000,
+  "guest_missing_country_rows": 600,
+  "bookings_with_missing_country_raw": 1529,
+  "guest_country_standardized": 891,
+  "guest_type_standardized": 800,
+  "clean_missing_country_rows": 0,
+  "deposit_type_standardized": 1276,
+  "booking_status_standardized": 1273,
+  "duplicates_removed": 1000,
+  "orphan_keys": {
+    "hotel_id": 0,
+    "guest_id": 0,
+    "room_type_id": 0,
+    "channel_id": 0,
+    "arrival_date_key": 0
+  },
+  "clean_duplicate_booking_ids": 0,
+  "quarantined_rows": 900,
+  "fact_clean_rows": 49100,
+  "quarantine_breakdown": {
+    "zero_night_stay": 500,
+    "invalid_daily_rate": 120,
+    "negative_lead_time": 120,
+    "invalid_cancellation_date": 80,
+    "zero_guests": 80
+  },
+  "reconciliation_balanced": true
+}
