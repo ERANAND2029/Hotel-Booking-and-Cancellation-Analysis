@@ -1,0 +1,24 @@
+{
+  "overall": {
+    "total_bookings": 49100.0,
+    "cancelled_bookings": 17171.0,
+    "cancellation_rate_pct": 34.97,
+    "avg_lead_time_days": 73.29,
+    "avg_length_of_stay": 3.15,
+    "adr": 195.43,
+    "realised_revenue": 19676262.97,
+    "revenue_lost_to_cancellations": 10551344.59
+  },
+  "high_risk_profile": {
+    "lead_time_band": "181+",
+    "channel_name": "Online TA",
+    "deposit_type": "No Deposit",
+    "guest_type": "Transient",
+    "booking_count": 1275,
+    "cancelled_count": 1040,
+    "segment_cancel_rate_pct": 81.57,
+    "overall_cancel_rate_pct": 34.97,
+    "diff_vs_overall_pct_pts": 46.6,
+    "revenue_lost": 636882.56
+  }
+}
