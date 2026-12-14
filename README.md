@@ -10,7 +10,7 @@ An industry-style end-to-end data analytics project built in **Python**, **Oracl
 
 - [x] **Phase 1: Documents** — Folder structure, Problem Statement & KPIs, Synopsis, SRS (`FR`/`NFR`), Data Dictionary & Star Schema ER Diagram
 - [x] **Phase 2: Data Generation** — Synthetic Star Schema CSVs (50,000 base bookings + 1,000 duplicate rows, seed=42)
-- [ ] **Phase 3: Data Cleaning** — Standardized & validated datasets + Data Quality Audit Report
+- [x] **Phase 3: Data Cleaning** — Standardized & validated datasets (`49,100` clean rows) + [Data Quality Report](reports/data_quality_report.md)
 - [ ] **Phase 4: Oracle SQL** — Star schema DDL, data load guide, analytical views, and business queries
 - [ ] **Phase 5: Analysis & Notebook** — KPI calculations, high-risk booking profile, matplotlib charts, and Jupyter notebook
 - [ ] **Phase 6: Power BI & Excel Cross-Checks** — Cross-check CSVs, DAX measures, and Power BI dashboard guide
