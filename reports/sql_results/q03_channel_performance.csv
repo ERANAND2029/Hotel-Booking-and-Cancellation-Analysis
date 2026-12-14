@@ -1,0 +1,6 @@
+channel_name,channel_group,total_bookings,cancelled_bookings,cancellation_rate_pct,adr,realised_revenue,revenue_lost
+Online TA,OTA,22079,9574,43.36,195.58,7691381.67,5896811.79
+Offline TA/TO,B2B,7946,2791,35.12,195.47,3220117.2,1704260.44
+GDS,B2B,2444,690,28.23,196.12,1112597.1,431525.18
+Direct,Direct,10684,2737,25.62,195.33,4870018.43,1691942.47
+Corporate,B2B,5947,1379,23.19,193.89,2782148.57,826804.71

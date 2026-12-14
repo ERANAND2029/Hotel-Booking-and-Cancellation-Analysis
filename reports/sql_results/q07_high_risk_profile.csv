@@ -1,0 +1,105 @@
+lead_time_band,channel_name,deposit_type,guest_type,booking_count,cancelled_count,segment_cancel_rate_pct,overall_cancel_rate_pct,diff_vs_overall_pct_pts,revenue_lost
+181+,Online TA,No Deposit,Transient,1275,1040,81.57,34.97,46.6,636882.56
+181+,Online TA,Refundable,Transient,150,115,76.67,34.97,41.7,86077.2
+181+,Online TA,No Deposit,Transient-Party,279,213,76.34,34.97,41.37,137119.89
+181+,Online TA,No Deposit,Contract,179,136,75.98,34.97,41.01,91726.66
+181+,Offline TA/TO,No Deposit,Transient-Party,101,73,72.28,34.97,37.31,42327.01
+181+,Offline TA/TO,No Deposit,Transient,435,312,71.72,34.97,36.75,198107.61
+181+,GDS,No Deposit,Transient,126,88,69.84,34.97,34.87,57329.57
+181+,Online TA,No Deposit,Group,126,88,69.84,34.97,34.87,44607.87
+91-180,Online TA,No Deposit,Transient,1785,1210,67.79,34.97,32.82,726863.58
+91-180,Online TA,No Deposit,Transient-Party,415,265,63.86,34.97,28.89,167518.52
+181+,Direct,No Deposit,Transient,599,363,60.6,34.97,25.63,230128.19
+91-180,Online TA,No Deposit,Group,157,92,58.6,34.97,23.63,53568.4
+181+,Corporate,No Deposit,Transient,329,188,57.14,34.97,22.17,104740.53
+91-180,Offline TA/TO,No Deposit,Transient,658,375,56.99,34.97,22.02,245928.05
+91-180,Online TA,No Deposit,Contract,293,166,56.66,34.97,21.69,98775.09
+91-180,Online TA,Refundable,Transient,214,121,56.54,34.97,21.57,72786.27
+181+,Online TA,Non Refund,Transient,246,135,54.88,34.97,19.91,81187.72
+91-180,Offline TA/TO,No Deposit,Transient-Party,155,85,54.84,34.97,19.87,53025.27
+181+,Direct,No Deposit,Transient-Party,132,71,53.79,34.97,18.82,41292.1
+31-90,Online TA,No Deposit,Transient,3073,1583,51.51,34.97,16.54,981267.22
+91-180,GDS,No Deposit,Transient,214,110,51.4,34.97,16.43,73261.62
+91-180,Offline TA/TO,No Deposit,Contract,113,55,48.67,34.97,13.7,26387.28
+91-180,Direct,No Deposit,Transient,878,425,48.41,34.97,13.44,256266.41
+31-90,Online TA,No Deposit,Group,275,126,45.82,34.97,10.85,79569.11
+181+,Offline TA/TO,Non Refund,Transient,104,47,45.19,34.97,10.22,33395.98
+31-90,Online TA,No Deposit,Transient-Party,687,308,44.83,34.97,9.86,190752.9
+31-90,Offline TA/TO,No Deposit,Transient,1069,471,44.06,34.97,9.09,280231.7
+31-90,Offline TA/TO,No Deposit,Transient-Party,258,112,43.41,34.97,8.44,65493.83
+91-180,Direct,Refundable,Transient,111,48,43.24,34.97,8.27,31832.15
+31-90,Online TA,Refundable,Transient,418,177,42.34,34.97,7.37,94358.36
+91-180,Corporate,No Deposit,Transient,483,204,42.24,34.97,7.27,120500.38
+91-180,Direct,No Deposit,Transient-Party,194,81,41.75,34.97,6.78,50181.45
+91-180,Online TA,Non Refund,Transient,331,138,41.69,34.97,6.72,92808.26
+8-30,Online TA,No Deposit,Transient,2957,1218,41.19,34.97,6.22,746555.73
+31-90,Online TA,Refundable,Transient-Party,113,46,40.71,34.97,5.74,27764.3
+31-90,Offline TA/TO,No Deposit,Contract,167,67,40.12,34.97,5.15,32636.38
+31-90,Online TA,No Deposit,Contract,460,182,39.57,34.97,4.6,122827.44
+181+,Direct,Non Refund,Transient,101,39,38.61,34.97,3.64,22221.19
+91-180,Direct,No Deposit,Contract,133,49,36.84,34.97,1.87,33104.5
+8-30,Online TA,No Deposit,Transient-Party,726,263,36.23,34.97,1.26,157429.84
+31-90,GDS,No Deposit,Transient,333,116,34.83,34.97,-0.14,73612.41
+31-90,Offline TA/TO,Refundable,Transient,143,49,34.27,34.97,-0.7,24049.12
+31-90,Direct,No Deposit,Transient,1503,514,34.2,34.97,-0.77,314648.53
+91-180,Corporate,No Deposit,Transient-Party,105,35,33.33,34.97,-1.64,20151.29
+31-90,Corporate,No Deposit,Transient,811,269,33.17,34.97,-1.8,161302.87
+31-90,Direct,No Deposit,Transient-Party,388,128,32.99,34.97,-1.98,82085.82
+8-30,Offline TA/TO,No Deposit,Transient,1066,344,32.27,34.97,-2.7,217356.68
+91-180,Offline TA/TO,Non Refund,Transient,118,38,32.2,34.97,-2.77,23030.2
+8-30,Online TA,No Deposit,Group,256,82,32.03,34.97,-2.94,56957.69
+8-30,Online TA,Refundable,Transient,414,130,31.4,34.97,-3.57,88166.25
+31-90,Direct,No Deposit,Group,127,39,30.71,34.97,-4.26,20010.11
+0-7,Online TA,No Deposit,Transient,2336,703,30.09,34.97,-4.88,420307.28
+8-30,Online TA,No Deposit,Contract,443,127,28.67,34.97,-6.3,83787.48
+31-90,Online TA,Non Refund,Transient,580,158,27.24,34.97,-7.73,86380.74
+8-30,Offline TA/TO,No Deposit,Transient-Party,249,67,26.91,34.97,-8.06,44063.4
+8-30,Offline TA/TO,No Deposit,Group,116,31,26.72,34.97,-8.25,25407.76
+31-90,Corporate,No Deposit,Transient-Party,204,53,25.98,34.97,-8.99,34984.34
+8-30,GDS,No Deposit,Transient,308,79,25.65,34.97,-9.32,50956.79
+91-180,Corporate,Non Refund,Transient,105,26,24.76,34.97,-10.21,11228.03
+8-30,Offline TA/TO,No Deposit,Contract,142,34,23.94,34.97,-11.03,17347.54
+0-7,Online TA,No Deposit,Group,173,40,23.12,34.97,-11.85,22243.73
+0-7,Online TA,No Deposit,Transient-Party,545,122,22.39,34.97,-12.58,74674.48
+8-30,Offline TA/TO,Refundable,Transient,141,31,21.99,34.97,-12.98,16586.4
+8-30,Direct,No Deposit,Transient,1482,324,21.86,34.97,-13.11,192101.12
+31-90,Direct,No Deposit,Contract,228,49,21.49,34.97,-13.48,34522.73
+31-90,Direct,Refundable,Transient,196,42,21.43,34.97,-13.54,26199.64
+31-90,Offline TA/TO,Non Refund,Transient,192,41,21.35,34.97,-13.62,28615.72
+91-180,Direct,Non Refund,Transient,160,34,21.25,34.97,-13.72,18108.94
+0-7,GDS,No Deposit,Transient,252,52,20.63,34.97,-14.34,28841.7
+31-90,Online TA,Non Refund,Transient-Party,149,30,20.13,34.97,-14.84,16824.62
+0-7,Offline TA/TO,No Deposit,Transient,814,160,19.66,34.97,-15.31,99397.74
+31-90,Corporate,No Deposit,Contract,132,25,18.94,34.97,-16.03,14271.73
+0-7,Online TA,No Deposit,Contract,311,58,18.65,34.97,-16.32,32683.56
+8-30,Corporate,No Deposit,Transient-Party,182,33,18.13,34.97,-16.84,21269.06
+8-30,Corporate,No Deposit,Transient,814,147,18.06,34.97,-16.91,87885.08
+8-30,Direct,No Deposit,Transient-Party,386,65,16.84,34.97,-18.13,39127.89
+8-30,Online TA,Non Refund,Transient,517,81,15.67,34.97,-19.3,56927.19
+31-90,Corporate,Refundable,Transient,103,16,15.53,34.97,-19.44,8567.21
+0-7,Online TA,Refundable,Transient,280,43,15.36,34.97,-19.61,26132.65
+8-30,Corporate,Refundable,Transient,111,17,15.32,34.97,-19.65,10620.5
+0-7,Offline TA/TO,No Deposit,Transient-Party,228,31,13.6,34.97,-21.37,21471.64
+0-7,Offline TA/TO,No Deposit,Contract,122,16,13.11,34.97,-21.86,7653.92
+8-30,Direct,No Deposit,Group,132,17,12.88,34.97,-22.09,10708.16
+0-7,Direct,No Deposit,Transient,1073,122,11.37,34.97,-23.6,74116.62
+8-30,Direct,Refundable,Transient,181,20,11.05,34.97,-23.92,9209.3
+31-90,Direct,Non Refund,Transient,262,27,10.31,34.97,-24.66,15422.0
+8-30,Online TA,Non Refund,Transient-Party,125,12,9.6,34.97,-25.37,10098.65
+8-30,Offline TA/TO,Non Refund,Transient,171,16,9.36,34.97,-25.61,11696.87
+8-30,Direct,No Deposit,Contract,207,19,9.18,34.97,-25.79,10779.23
+0-7,Corporate,No Deposit,Transient,604,54,8.94,34.97,-26.03,34639.95
+8-30,Corporate,No Deposit,Contract,124,11,8.87,34.97,-26.1,7625.03
+0-7,Offline TA/TO,Refundable,Transient,105,9,8.57,34.97,-26.4,6351.31
+31-90,Corporate,Non Refund,Transient,134,10,7.46,34.97,-27.51,6385.19
+0-7,Direct,No Deposit,Transient-Party,232,13,5.6,34.97,-29.37,9457.44
+0-7,Online TA,Non Refund,Transient,413,22,5.33,34.97,-29.64,11717.77
+0-7,Online TA,Non Refund,Transient-Party,115,5,4.35,34.97,-30.62,2600.4
+0-7,Corporate,Non Refund,Transient,117,5,4.27,34.97,-30.7,2237.31
+0-7,Direct,No Deposit,Contract,157,5,3.18,34.97,-31.79,2267.4
+8-30,Direct,Non Refund,Transient,260,8,3.08,34.97,-31.89,3865.75
+0-7,Direct,Refundable,Transient,165,5,3.03,34.97,-31.94,2099.71
+0-7,Offline TA/TO,Non Refund,Transient,150,4,2.67,34.97,-32.3,796.77
+0-7,Corporate,No Deposit,Transient-Party,152,4,2.63,34.97,-32.34,2444.54
+8-30,Corporate,Non Refund,Transient,129,3,2.33,34.97,-32.64,609.36
+0-7,Direct,Non Refund,Transient,183,2,1.09,34.97,-33.88,702.87
