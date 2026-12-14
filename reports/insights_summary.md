@@ -13,7 +13,7 @@
 | **Overall Cancellation Rate** | 34.97% |
 | **Average Lead Time** | 73.29 days |
 | **Average Length of Stay (ALOS)** | 3.15 nights |
-| **Average Daily Rate (ADR)** | $195.43 |
+| **Average Daily Rate (ADR)** | $195.29 |
 | **Realised Revenue** | $19,676,262.97 |
 | **Revenue Lost to Cancellations** | $10,551,344.59 |
 

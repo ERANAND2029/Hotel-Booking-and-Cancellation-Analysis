@@ -46,7 +46,7 @@ To ensure identical outputs across **Python (`pandas`)**, **Oracle SQL**, **Powe
 | **Cancellation Rate** | Percentage of bookings that were cancelled | `(Cancelled Bookings / Total Bookings) * 100` | `%` |
 | **Average Lead Time** | Mean days between booking date and arrival date | `SUM(lead_time_days) / Total Bookings` | Days |
 | **Length of Stay (ALOS)** | Mean number of nights booked per reservation | `SUM(nights) / Total Bookings` | Nights |
-| **Average Daily Rate (ADR)** | Weighted average nightly room rate across booked nights | `SUM(daily_rate * nights) / NULLIF(SUM(nights), 0)` | Currency (`$`) |
+| **Average Daily Rate (ADR)** | Weighted average nightly rate across non-cancelled (occupied) stays | `SUM(CASE WHEN booking_status <> 'Cancelled' THEN daily_rate * nights ELSE 0 END) / NULLIF(SUM(CASE WHEN booking_status <> 'Cancelled' THEN nights ELSE 0 END), 0)` | Currency (`$`) |
 | **Realised Revenue** | Total room revenue from non-cancelled bookings (`Confirmed` / `Checked-Out`) | `SUM(CASE WHEN booking_status <> 'Cancelled' THEN daily_rate * nights ELSE 0 END)` | Currency (`$`) |
 | **Revenue Lost to Cancellations** | Total potential room revenue lost due to cancelled bookings | `SUM(CASE WHEN booking_status = 'Cancelled' THEN daily_rate * nights ELSE 0 END)` | Currency (`$`) |
 

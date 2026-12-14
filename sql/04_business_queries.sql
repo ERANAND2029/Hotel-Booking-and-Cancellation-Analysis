@@ -19,7 +19,11 @@ SELECT
     )                                                                       AS cancellation_rate_pct,
     ROUND(AVG(f.lead_time_days), 2)                                         AS avg_lead_time_days,
     ROUND(AVG(f.nights), 2)                                                 AS avg_length_of_stay,
-    ROUND(SUM(f.daily_rate * f.nights) / NULLIF(SUM(f.nights), 0), 2)       AS adr,
+    ROUND(
+        SUM(CASE WHEN f.booking_status <> 'Cancelled' THEN f.daily_rate * f.nights ELSE 0 END)
+        / NULLIF(SUM(CASE WHEN f.booking_status <> 'Cancelled' THEN f.nights ELSE 0 END), 0),
+        2
+    )                                                                       AS adr,
     ROUND(
         SUM(CASE WHEN f.booking_status <> 'Cancelled' THEN f.daily_rate * f.nights ELSE 0 END),
         2
@@ -85,7 +89,11 @@ SELECT
         * 100.0 / NULLIF(COUNT(f.booking_id), 0),
         2
     )                                                                       AS cancellation_rate_pct,
-    ROUND(SUM(f.daily_rate * f.nights) / NULLIF(SUM(f.nights), 0), 2)       AS adr,
+    ROUND(
+        SUM(CASE WHEN f.booking_status <> 'Cancelled' THEN f.daily_rate * f.nights ELSE 0 END)
+        / NULLIF(SUM(CASE WHEN f.booking_status <> 'Cancelled' THEN f.nights ELSE 0 END), 0),
+        2
+    )                                                                       AS adr,
     ROUND(
         SUM(CASE WHEN f.booking_status <> 'Cancelled' THEN f.daily_rate * f.nights ELSE 0 END),
         2

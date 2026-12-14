@@ -22,7 +22,7 @@
 ## Segment 3: Oracle SQL & Python EDA Findings (1:40 – 2:50)
 - **Screen:** Show `sql/03_create_views.sql`, `sql/04_business_queries.sql`, `notebooks/01_hotel_booking_analysis.ipynb`, and `reports/figures/*.png`.
 - **Script:**
-  > "In Oracle SQL, I built star-schema DDL, analytical views, and business queries using `JOIN`, `GROUP BY`, `CASE`, and `LAG` for month-over-month comparisons. Across all `49,100` clean synthetic bookings, the overall cancellation rate is **34.97%** (`17,171` cancelled), resulting in **\$19.68M** realised revenue and **\$10.55M** lost to cancellations, at an ADR of **\$195.43** and an average length of stay of **3.15 nights**.
+  > "In Oracle SQL, I built star-schema DDL, analytical views, and business queries using `JOIN`, `GROUP BY`, `CASE`, and `LAG` for month-over-month comparisons. Across all `49,100` clean synthetic bookings, the overall cancellation rate is **34.97%** (`17,171` cancelled), resulting in **\$19.68M** realised revenue and **\$10.55M** lost to cancellations, at a non-cancelled ADR of **\$195.29** and an average length of stay of **3.15 nights**.
   > As shown in our chart, cancellation rate climbs steeply with lead time—from **15.75%** for `0-7` days up to **65.18%** for `181+` days. By channel, **Online TA** has the highest cancellation rate (**43.36%**) compared to **Corporate** (**23.19%**).
   > Combining these dimensions reveals our highest-risk profile: `181+` days lead time + `Online TA` + `No Deposit` + `Transient` guests, which has **1,275** bookings and an **81.57%** cancellation rate—**46.60 percentage points** above the overall rate."
 
@@ -31,4 +31,4 @@
 ## Segment 4: Cross-Checks, Automated Tests & Power BI (2:50 – 4:00)
 - **Screen:** Show `reports/excel_crosscheck_reconciliation.csv`, `pytest` terminal output, and Power BI dashboard (`.pbix`).
 - **Script:**
-  > "To guarantee accuracy, I verified all 42 KPI comparisons across Python, SQL, and Excel with **0.00 difference**, and wrote 7 automated `pytest` checks that all pass. Finally, the Power BI star-schema dashboard uses DAX measures and slicers for Year, Hotel Type, Channel, Deposit Type, and Guest Type, with drill-down from Year to Quarter to Month. Remember, because this dataset is synthetic, these numbers illustrate the analytical pipeline rather than real-world hotel performance. Thank you!"
+  > "To guarantee accuracy, I verified all 42 KPI comparisons between Python and SQL with **0.00 difference**, prepared an Excel PivotTable cross-check guide for manual verification, and wrote automated `pytest` checks that all pass. Finally, the Power BI star-schema dashboard uses DAX measures and slicers for Year, Hotel Type, Channel, Deposit Type, and Guest Type, with drill-down from Year to Quarter to Month. Remember, because this dataset is synthetic, these numbers illustrate the analytical pipeline rather than real-world hotel performance. Thank you!"

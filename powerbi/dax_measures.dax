@@ -23,17 +23,11 @@ AVERAGE(fact_bookings[lead_time_days])
 Average Length of Stay (Nights) =
 AVERAGE(fact_bookings[nights])
 
-Potential Revenue =
-SUMX(
-    fact_bookings,
-    fact_bookings[daily_rate] * fact_bookings[nights]
+Non-Cancelled Nights =
+CALCULATE(
+    SUM(fact_bookings[nights]),
+    fact_bookings[booking_status] <> "Cancelled"
 )
-
-Total Booked Nights =
-SUM(fact_bookings[nights])
-
-Average Daily Rate (ADR) =
-DIVIDE([Potential Revenue], [Total Booked Nights], 0)
 
 Realised Revenue =
 CALCULATE(
@@ -43,6 +37,9 @@ CALCULATE(
     ),
     fact_bookings[booking_status] <> "Cancelled"
 )
+
+Average Daily Rate (ADR) =
+DIVIDE([Realised Revenue], [Non-Cancelled Nights], 0)
 
 Revenue Lost to Cancellations =
 CALCULATE(

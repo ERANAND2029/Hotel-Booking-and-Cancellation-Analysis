@@ -64,7 +64,7 @@ Copy all measures from [dax_measures.dax](dax_measures.dax) into a `_Measures` t
 - `dim_guest[guest_type]` (Guest Type)
 
 ### Page 1: Executive Overview
-- **6 KPI Cards:** `Total Bookings` (`49,100`), `Cancellation Rate (%)` (`34.97%`), `Average Lead Time (Days)` (`73.29`), `Average Daily Rate (ADR)` (`$195.43`), `Realised Revenue` (`$19.68M`), `Revenue Lost to Cancellations` (`$10.55M`).
+- **6 KPI Cards:** `Total Bookings` (`49,100`), `Cancellation Rate (%)` (`34.97%`), `Average Lead Time (Days)` (`73.29`), `Average Daily Rate (ADR)` (`$195.29`), `Realised Revenue` (`$19.68M`), `Revenue Lost to Cancellations` (`$10.55M`).
 - **Line & Clustered Column Chart (Drill-Down Enabled):**
   - X-axis hierarchy: `dim_date[year_num]` -> `dim_date[quarter_num]` -> `dim_date[month_name]` (allows users to drill down from Year to Quarter to Month!).
   - Column Y-axis: `Total Bookings`

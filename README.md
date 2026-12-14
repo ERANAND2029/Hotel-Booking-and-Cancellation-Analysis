@@ -13,7 +13,7 @@ An industry-style end-to-end data analytics project built with **Python (`pandas
 - [x] **Phase 3: Data Cleaning** — Standardized & validated datasets (`49,100` clean rows, `900` quarantined, `0` silent drops) + [Data Quality Report](reports/data_quality_report.md)
 - [x] **Phase 4: Oracle SQL** — Star schema DDL, load script, analytical views, and business queries (`JOIN`, `GROUP BY`, `CASE`, `LAG`)
 - [x] **Phase 5: Analysis & Notebook** — KPI calculations, high-risk profile (`81.57%` vs `34.97%` overall), 5 charts, and executed [EDA Notebook](notebooks/01_hotel_booking_analysis.ipynb)
-- [x] **Phase 6: Power BI & Excel Cross-Checks** — [DAX Measures](powerbi/dax_measures.dax), [Build Guide](powerbi/POWERBI_BUILD_GUIDE.md), and 42/42 Python-SQL-Excel cross-checks (`0.0` diff)
+- [x] **Phase 6: Power BI & Excel Cross-Checks** — [DAX Measures](powerbi/dax_measures.dax), [Build Guide](powerbi/POWERBI_BUILD_GUIDE.md), 42/42 Python-vs-SQL cross-checks (`0.0` diff), and [Excel Cross-Check Guide](reports/excel_crosscheck_guide.md)
 - [x] **Phase 7: Tests & Final Polish** — 7 automated `pytest` checks, [Demo Video Script](docs/05_demo_video_script.md), and final documentation
 
 ---
@@ -27,7 +27,7 @@ An industry-style end-to-end data analytics project built with **Python (`pandas
 | **Overall Cancellation Rate** | `34.97%` |
 | **Average Lead Time** | `73.29 days` |
 | **Average Length of Stay (ALOS)** | `3.15 nights` |
-| **Average Daily Rate (ADR)** | `$195.43` |
+| **Average Daily Rate (ADR, non-cancelled)** | `$195.29` |
 | **Realised Revenue** | `$19,676,262.97` |
 | **Revenue Lost to Cancellations** | `$10,551,344.59` |
 

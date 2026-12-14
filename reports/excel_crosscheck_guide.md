@@ -4,8 +4,8 @@ Use Microsoft Excel to independently verify the Python and Oracle SQL KPIs on `d
 
 ---
 
-## 1. Quick Automated Reconciliation Table
-Open [excel_crosscheck_reconciliation.csv](excel_crosscheck_reconciliation.csv) in Excel to see all **42 cross-checked metrics** (Overall KPIs, 24 Months, 5 Channels, and 5 Lead-Time Bands) comparing Python and SQL side-by-side (`status = MATCH` across all rows).
+## 1. Automated Python-vs-SQL Reconciliation Table
+Open [excel_crosscheck_reconciliation.csv](excel_crosscheck_reconciliation.csv) in Excel to see **42 reconciled metrics** (Overall KPIs, 24 Months, 5 Channels, and 5 Lead-Time Bands) comparing Python and SQL side-by-side (`status = MATCH` across all rows). Note that manual Excel verification still needs to be run locally using the steps below.
 
 ---
 

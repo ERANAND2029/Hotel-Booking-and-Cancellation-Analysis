@@ -30,18 +30,20 @@ def compute_group_kpis(df: pd.DataFrame, group_cols: list[str] | None = None) ->
     df["potential_rev"] = df["daily_rate"] * df["nights"]
     df["realised_rev"] = df["potential_rev"].where(df["booking_status"] != "Cancelled", 0.0)
     df["lost_rev"] = df["potential_rev"].where(df["booking_status"] == "Cancelled", 0.0)
+    df["non_cancelled_nights"] = df["nights"].where(df["booking_status"] != "Cancelled", 0)
 
     if not group_cols:
         total_bookings = int(len(df))
         cancelled_bookings = int(df["is_cancelled"].sum())
-        total_nights = float(df["nights"].sum())
+        non_cancelled_nights = float(df["non_cancelled_nights"].sum())
+        adr_val = round(float(df["realised_rev"].sum() / non_cancelled_nights), 2) if non_cancelled_nights > 0 else 0.0
         row = {
             "total_bookings": total_bookings,
             "cancelled_bookings": cancelled_bookings,
             "cancellation_rate_pct": round(cancelled_bookings * 100.0 / total_bookings, 2),
             "avg_lead_time_days": round(float(df["lead_time_days"].mean()), 2),
             "avg_length_of_stay": round(float(df["nights"].mean()), 2),
-            "adr": round(float(df["potential_rev"].sum() / total_nights), 2),
+            "adr": adr_val,
             "realised_revenue": round(float(df["realised_rev"].sum()), 2),
             "revenue_lost_to_cancellations": round(float(df["lost_rev"].sum()), 2),
         }
@@ -54,8 +56,7 @@ def compute_group_kpis(df: pd.DataFrame, group_cols: list[str] | None = None) ->
             cancelled_bookings=("is_cancelled", "sum"),
             avg_lead_time_days=("lead_time_days", "mean"),
             avg_length_of_stay=("nights", "mean"),
-            total_potential_rev=("potential_rev", "sum"),
-            total_nights=("nights", "sum"),
+            non_cancelled_nights=("non_cancelled_nights", "sum"),
             realised_revenue=("realised_rev", "sum"),
             revenue_lost=("lost_rev", "sum"),
         )
@@ -65,11 +66,13 @@ def compute_group_kpis(df: pd.DataFrame, group_cols: list[str] | None = None) ->
     ).round(2)
     grouped["avg_lead_time_days"] = grouped["avg_lead_time_days"].round(2)
     grouped["avg_length_of_stay"] = grouped["avg_length_of_stay"].round(2)
-    grouped["adr"] = (grouped["total_potential_rev"] / grouped["total_nights"]).round(2)
+    grouped["adr"] = (
+        grouped["realised_revenue"] / grouped["non_cancelled_nights"].replace(0, pd.NA)
+    ).fillna(0.0).round(2)
     grouped["realised_revenue"] = grouped["realised_revenue"].round(2)
     grouped["revenue_lost"] = grouped["revenue_lost"].round(2)
 
-    return grouped.drop(columns=["total_potential_rev", "total_nights"])
+    return grouped.drop(columns=["non_cancelled_nights"])
 
 
 def plot_monthly_trends(monthly_df: pd.DataFrame, fig_dir: Path) -> None:
