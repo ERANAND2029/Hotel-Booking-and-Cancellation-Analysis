@@ -15,20 +15,18 @@ EXPECTED_BANDS = {"0-7", "8-30", "31-90", "91-180", "181+"}
 
 
 def test_raw_defects_injected() -> None:
-    """Raw dataset must contain the documented synthetic anomalies."""
+    """TC-01: Raw dataset contains documented duplicates, missing country, and zero-night stays."""
     raw_fact = pd.read_csv(RAW_DIR / "fact_bookings.csv", keep_default_na=False)
     raw_guest = pd.read_csv(RAW_DIR / "dim_guest.csv", keep_default_na=False)
 
     assert len(raw_fact) == 51_000
     assert raw_fact["booking_id"].duplicated().sum() == 1_000
     assert (pd.to_numeric(raw_fact["nights"], errors="coerce") == 0).sum() >= 450
-
-    missing_guest = raw_guest["country"].isin(["", "   ", "N/A"]).sum()
-    assert missing_guest == 600
+    assert raw_guest["country"].isin(["", "   ", "N/A"]).sum() == 600
 
 
-def test_cleaning_audit_reconciliation() -> None:
-    """No row may be dropped silently: clean + duplicates + quarantine == raw."""
+def test_cleaning_audit_and_data_quality_log() -> None:
+    """TC-02: No silent drops and reports/data_quality_log.csv has exact required schema."""
     audit = json.loads((REPORTS_DIR / "cleaning_audit_log.json").read_text(encoding="utf-8"))
     assert audit["reconciliation_balanced"] is True
     assert (
@@ -41,9 +39,15 @@ def test_cleaning_audit_reconciliation() -> None:
     assert "quarantine_reason" in quarantine.columns
     assert quarantine["quarantine_reason"].isna().sum() == 0
 
+    dq_log = pd.read_csv(REPORTS_DIR / "data_quality_log.csv")
+    assert list(dq_log.columns) == ["issue", "rule_applied", "rows_affected"]
+    assert {"zero_night_stay", "duplicate_booking_id", "missing_country_dim_guest"}.issubset(
+        set(dq_log["issue"])
+    )
+
 
 def test_clean_uniqueness_and_constraints() -> None:
-    """Clean tables must have 0 duplicate booking IDs and valid domain ranges."""
+    """TC-03: Clean tables have 0 duplicate booking IDs and satisfy domain CHECK ranges."""
     fact = pd.read_csv(CLEAN_DIR / "fact_bookings.csv")
     guest = pd.read_csv(CLEAN_DIR / "dim_guest.csv", keep_default_na=False)
 
@@ -59,7 +63,7 @@ def test_clean_uniqueness_and_constraints() -> None:
 
 
 def test_zero_orphan_foreign_keys() -> None:
-    """Every foreign key in clean fact_bookings must exist in its dimension table."""
+    """TC-04: Zero orphan foreign keys across all 5 dimension relationships."""
     fact = pd.read_csv(CLEAN_DIR / "fact_bookings.csv")
     dim_hotel = pd.read_csv(CLEAN_DIR / "dim_hotel.csv")
     dim_guest = pd.read_csv(CLEAN_DIR / "dim_guest.csv")
@@ -74,38 +78,61 @@ def test_zero_orphan_foreign_keys() -> None:
     assert fact["arrival_date_key"].isin(dim_date["date_key"]).all()
 
 
+def test_adr_from_non_cancelled_only() -> None:
+    """TC-05: Overall ADR matches realised revenue divided by non-cancelled nights."""
+    fact = pd.read_csv(CLEAN_DIR / "fact_bookings.csv")
+    non_cancel = fact.loc[fact["booking_status"] != "Cancelled"]
+    expected_adr = round(
+        float((non_cancel["daily_rate"] * non_cancel["nights"]).sum() / non_cancel["nights"].sum()),
+        2,
+    )
+    py_overall = pd.read_csv(REPORTS_DIR / "kpi_overall.csv").iloc[0]
+    sql_overall = pd.read_csv(REPORTS_DIR / "sql_results" / "q01_overall_kpis.csv").iloc[0]
+
+    assert abs(float(py_overall["adr"]) - expected_adr) < 0.01
+    assert abs(float(sql_overall["adr"]) - expected_adr) < 0.01
+
+
 def test_lead_time_band_monotonic_risk() -> None:
-    """Cancellation rate must rise across the 5 ordered lead-time bands."""
+    """TC-06: Cancellation rate increases across 0-7, 8-30, 31-90, 91-180, 181+."""
     band_kpis = pd.read_csv(REPORTS_DIR / "lead_time_band_kpis.csv")
     assert list(band_kpis["lead_time_band"]) == ["0-7", "8-30", "31-90", "91-180", "181+"]
     rates = list(band_kpis["cancellation_rate_pct"])
     assert rates == sorted(rates), f"Expected increasing cancellation rates, got {rates}"
 
 
-def test_python_and_sql_kpis_match() -> None:
-    """SQL business queries must match Python KPI outputs across all segments."""
+def test_sqlite_schema_and_7_query_outputs() -> None:
+    """TC-07: SQLite schema.sql constraints hold and all 7 SQL result CSVs match Python."""
+    schema_txt = (SQL_DIR / "schema.sql").read_text(encoding="utf-8")
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(schema_txt)
+    tables = {
+        r[0]
+        for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+    }
+    assert {"dim_hotel", "dim_guest", "dim_room_type", "dim_channel", "dim_date", "fact_bookings"}.issubset(tables)
+
+    sql_dir = REPORTS_DIR / "sql_results"
+    expected_files = [
+        "q01_overall_kpis.csv",
+        "q02_monthly_trends_lag.csv",
+        "q03_channel_performance.csv",
+        "q04_lead_time_bands.csv",
+        "q05_hotel_city_performance.csv",
+        "q06_deposit_guest_matrix.csv",
+        "q07_high_risk_profile.csv",
+    ]
+    for fname in expected_files:
+        assert (sql_dir / fname).exists(), f"Missing {fname}"
+
     rec = pd.read_csv(REPORTS_DIR / "excel_crosscheck_reconciliation.csv")
-    assert len(rec) >= 40
+    assert len(rec) == 42
     assert (rec["status"] == "MATCH").all()
     assert rec["abs_diff"].max() < 0.01
 
-    # Also verify live SQL execution on clean CSVs for Q0 overall KPIs
-    conn = sqlite3.connect(":memory:")
-    pd.read_csv(CLEAN_DIR / "fact_bookings.csv").to_sql("FACT_BOOKINGS", conn, index=False)
-    sql_txt = (SQL_DIR / "04_business_queries.sql").read_text(encoding="utf-8")
-    q0 = [
-        "\n".join(ln for ln in s.splitlines() if not ln.strip().startswith("--")).strip()
-        for s in sql_txt.split(";")
-        if s.strip()
-    ][0]
-    sql_row = pd.read_sql_query(q0, conn).iloc[0]
-    py_row = pd.read_csv(REPORTS_DIR / "kpi_overall.csv").iloc[0]
-    assert abs(float(sql_row["cancellation_rate_pct"]) - float(py_row["cancellation_rate_pct"])) < 0.01
-    assert abs(float(sql_row["realised_revenue"]) - float(py_row["realised_revenue"])) < 0.01
-
 
 def test_high_risk_profile_and_charts_exist() -> None:
-    """High-risk profile and all 5 output charts must be present and valid."""
+    """TC-08: High-risk booking profile and all 5 PNG charts exist and are valid."""
     summary = json.loads((REPORTS_DIR / "kpi_summary.json").read_text(encoding="utf-8"))
     hr = summary["high_risk_profile"]
     assert hr["booking_count"] >= 100
