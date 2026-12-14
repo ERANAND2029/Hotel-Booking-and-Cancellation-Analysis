@@ -1,6 +1,6 @@
 # Hotel Booking and Cancellation Analysis
 
-An industry-style end-to-end data analytics project built with **Python (`pandas`, `matplotlib`)**, **Oracle SQL**, **Power BI**, **Microsoft Excel**, and **Git/GitHub** using a **Star Schema** over 24 months of synthetic hospitality booking data.
+An industry-style end-to-end data analytics project built with **Python (`pandas`, `matplotlib`, `streamlit`)**, **SQLite / Oracle SQL**, **Power BI**, **Microsoft Excel**, and **Git/GitHub** using a **Star Schema** over 24 months of synthetic hospitality booking data.
 
 > **Synthetic Data Disclaimer:** All booking records in this repository are **100% synthetic**, generated programmatically using a fixed random seed (`42`) in Python. Reported trends, KPIs, and insights reflect simulated patterns for learning and demonstration—they are **not** real-world hotel business facts.
 
@@ -10,11 +10,11 @@ An industry-style end-to-end data analytics project built with **Python (`pandas
 
 - [x] **Phase 1: Documents** — Folder structure, Problem Statement & KPIs, Synopsis, SRS (`FR`/`NFR`), Data Dictionary & Star Schema ER Diagram
 - [x] **Phase 2: Data Generation** — Synthetic Star Schema CSVs (`50,000` base bookings + `1,000` duplicate rows, `seed = 42`)
-- [x] **Phase 3: Data Cleaning** — Standardized & validated datasets (`49,100` clean rows, `900` quarantined, `0` silent drops) + [Data Quality Report](reports/data_quality_report.md)
-- [x] **Phase 4: Oracle SQL** — Star schema DDL, load script, analytical views, and business queries (`JOIN`, `GROUP BY`, `CASE`, `LAG`)
+- [x] **Phase 3: Data Cleaning** — Standardized & validated datasets (`49,100` clean rows, `900` quarantined, `0` silent drops), [Data Quality Log](reports/data_quality_log.csv), and [Data Quality Report](reports/data_quality_report.md)
+- [x] **Phase 4: SQL (Oracle & SQLite)** — Oracle DDL/load/views/queries (`sql/01_*.sql`–`04_*.sql`), SQLite DDL ([sql/schema.sql](sql/schema.sql)), and 7 SQLite queries ([sql/queries.sql](sql/queries.sql)) executed to `reports/sql_results/`
 - [x] **Phase 5: Analysis & Notebook** — KPI calculations, high-risk profile (`81.57%` vs `34.97%` overall), 5 charts, and executed [EDA Notebook](notebooks/01_hotel_booking_analysis.ipynb)
-- [x] **Phase 6: Power BI & Excel Cross-Checks** — [DAX Measures](powerbi/dax_measures.dax), [Build Guide](powerbi/POWERBI_BUILD_GUIDE.md), 42/42 Python-vs-SQL cross-checks (`0.0` diff), and [Excel Cross-Check Guide](reports/excel_crosscheck_guide.md)
-- [x] **Phase 7: Tests & Final Polish** — 7 automated `pytest` checks, [Demo Video Script](docs/05_demo_video_script.md), and final documentation
+- [x] **Phase 6: Power BI, Streamlit & Cross-Checks** — [DAX Measures](powerbi/dax_measures.dax), [Power BI Build Guide](powerbi/POWERBI_BUILD_GUIDE.md), [Streamlit Dashboard](app/streamlit_app.py), 42/42 Python-vs-SQL cross-checks (`0.0` diff), and [Excel Cross-Check Guide](reports/excel_crosscheck_guide.md)
+- [x] **Phase 7: Tests & Final Polish** — 8 automated `pytest` checks ([Test Results CSV](reports/test_results.csv)), [Demo Video Script](docs/05_demo_video_script.md), and `requirements.txt`
 
 ---
 
@@ -41,16 +41,18 @@ An industry-style end-to-end data analytics project built with **Python (`pandas
 
 ```text
 Hotel-Booking-and-Cancellation-Analysis/
+├── app/              # Interactive Streamlit dashboard (streamlit_app.py)
 ├── data/
 │   ├── raw/          # Raw synthetic star-schema CSVs (51,000 fact rows incl. injected defects)
 │   └── clean/        # Cleaned star-schema CSVs (49,100 fact rows + 900 quarantine rows)
 ├── docs/             # Problem statement, KPIs, Synopsis, SRS, Data Dictionary, Demo script
 ├── notebooks/        # Executed Jupyter Notebook (01_hotel_booking_analysis.ipynb)
 ├── powerbi/          # DAX measures (dax_measures.dax) & Power BI build guide
-├── reports/          # Audit logs, data-quality report, KPI CSVs, Excel guide, 5 PNG figures
-├── sql/              # Oracle SQL DDL, data load guide, analytical views, business queries
-├── src/              # Python scripts: generate_data.py, clean_data.py, analyze_bookings.py, excel_crosscheck.py
-└── tests/            # Automated pytest verification suite (test_pipeline.py)
+├── reports/          # Data quality log/report, SQL query CSVs, test_results.csv, 5 PNG figures
+├── sql/              # Oracle SQL scripts (01–04) + SQLite schema.sql & queries.sql
+├── src/              # Python pipeline scripts (generate, clean, sqlite_pipeline, analyze, crosscheck)
+├── tests/            # Automated pytest verification suite (test_pipeline.py, conftest.py)
+└── requirements.txt  # Python dependencies
 ```
 
 ---
@@ -58,22 +60,32 @@ Hotel-Booking-and-Cancellation-Analysis/
 ## How to Run End-to-End
 
 ```powershell
+# 0. Install Python dependencies
+pip install -r requirements.txt
+
 # 1. Generate synthetic raw dataset (seed = 42)
 python src/generate_data.py
 
-# 2. Clean data and produce Data Quality Audit Report
+# 2. Clean data and produce Data Quality Log & Report
 python src/clean_data.py
 
-# 3. Compute KPIs, generate charts, and write Insights Summary
+# 3. Build SQLite database (data/clean/hotel_bookings.db) & export 7 SQL query CSVs
+python src/run_sqlite_pipeline.py
+
+# 4. Compute KPIs, generate charts, and write Insights Summary
 python src/analyze_bookings.py
 
-# 4. Run Python vs. SQL cross-check reconciliation
+# 5. Reconcile Python KPIs vs. SQL query outputs (42 checks)
 python src/excel_crosscheck.py
 
-# 5. Run automated pytest verification suite
+# 6. Run automated pytest verification suite & generate reports/test_results.csv
 pytest -v tests/test_pipeline.py
+
+# 7. Launch interactive Streamlit dashboard
+streamlit run app/streamlit_app.py
 ```
 
 ### Manual Steps Required (Local GUI / Database Tools)
 1. **Oracle SQL:** Run `sql/01_create_tables.sql`, import `data/clean/*.csv` per `sql/02_load_data.sql`, and execute `sql/03_create_views.sql` and `sql/04_business_queries.sql` in Oracle SQL*Plus / SQL Developer.
 2. **Power BI Desktop:** Follow `powerbi/POWERBI_BUILD_GUIDE.md` using `data/clean/*.csv` and `powerbi/dax_measures.dax` to save `powerbi/hotel_booking_dashboard.pbix`.
+3. **Excel Verification:** Follow `reports/excel_crosscheck_guide.md` in Microsoft Excel to manually cross-check PivotTable totals against `reports/kpi_overall.csv`.
