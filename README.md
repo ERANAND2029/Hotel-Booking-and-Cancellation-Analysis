@@ -14,7 +14,7 @@ An industry-style end-to-end data analytics project built with **Python (`pandas
 - [x] **Phase 4: SQL (Oracle & SQLite)** — Oracle DDL/load/views/queries (`sql/01_*.sql`–`04_*.sql`), SQLite DDL ([sql/schema.sql](sql/schema.sql)), and 7 SQLite queries ([sql/queries.sql](sql/queries.sql)) executed to `reports/sql_results/`
 - [x] **Phase 5: Analysis & Notebook** — KPI calculations, high-risk profile (`81.57%` vs `34.97%` overall), 5 charts, and executed [EDA Notebook](notebooks/01_hotel_booking_analysis.ipynb)
 - [x] **Phase 6: Power BI, Streamlit & Cross-Checks** — [DAX Measures](powerbi/dax_measures.dax), [Power BI Build Guide](powerbi/POWERBI_BUILD_GUIDE.md), [Streamlit Dashboard](app/streamlit_app.py), 42/42 Python-vs-SQL cross-checks (`0.0` diff), and [Excel Cross-Check Guide](reports/excel_crosscheck_guide.md)
-- [x] **Phase 7: Tests & Final Polish** — 8 automated `pytest` checks ([Test Results CSV](reports/test_results.csv)), [Demo Video Script](docs/05_demo_video_script.md), and `requirements.txt`
+- [x] **Phase 7: Tests & Final Polish** — 8 automated `pytest` checks ([Test Results CSV](reports/test_results.csv)), `open_dashboard.bat`, and `requirements.txt`
 
 ---
 
@@ -45,13 +45,14 @@ Hotel-Booking-and-Cancellation-Analysis/
 ├── data/
 │   ├── raw/          # Raw synthetic star-schema CSVs (51,000 fact rows incl. injected defects)
 │   └── clean/        # Cleaned star-schema CSVs (49,100 fact rows + 900 quarantine rows)
-├── docs/             # Problem statement, KPIs, Synopsis, SRS, Data Dictionary, Demo script
+├── docs/             # Problem statement, KPIs, Synopsis, SRS, Data Dictionary
 ├── notebooks/        # Executed Jupyter Notebook (01_hotel_booking_analysis.ipynb)
 ├── powerbi/          # DAX measures (dax_measures.dax) & Power BI build guide
 ├── reports/          # Data quality log/report, SQL query CSVs, test_results.csv, 5 PNG figures
 ├── sql/              # Oracle SQL scripts (01–04) + SQLite schema.sql & queries.sql
 ├── src/              # Python pipeline scripts (generate, clean, sqlite_pipeline, analyze, crosscheck)
 ├── tests/            # Automated pytest verification suite (test_pipeline.py, conftest.py)
+├── open_dashboard.bat # Windows one-click launcher for Streamlit dashboard, notebook, and tests
 └── requirements.txt  # Python dependencies
 ```
 

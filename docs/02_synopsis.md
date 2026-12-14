@@ -53,4 +53,4 @@ The solution implements a layered analytics pipeline:
 - Oracle SQL scripts (DDL, data load guide, analytical views, business queries)
 - Python exploratory notebook, visualization charts, and Excel cross-check tables
 - Power BI DAX measures and interactive dashboard build guide (`.pbix`)
-- Automated `pytest` suite, data-quality report, insights summary, demo video script, and `README.md`
+- Automated `pytest` suite, data-quality report, insights summary, and `README.md`
