@@ -1,0 +1,68 @@
+// ============================================================================
+// File        : powerbi/dax_measures.dax
+// Project     : Hotel Booking and Cancellation Analysis
+// Purpose     : Exact DAX measures matching Python & Oracle SQL KPI definitions
+// Note        : Create a dedicated Measures table (e.g. _Measures) in Power BI
+// ============================================================================
+
+Total Bookings =
+COUNTROWS(fact_bookings)
+
+Cancelled Bookings =
+CALCULATE(
+    COUNTROWS(fact_bookings),
+    fact_bookings[booking_status] = "Cancelled"
+)
+
+Cancellation Rate (%) =
+DIVIDE([Cancelled Bookings], [Total Bookings], 0) * 100
+
+Average Lead Time (Days) =
+AVERAGE(fact_bookings[lead_time_days])
+
+Average Length of Stay (Nights) =
+AVERAGE(fact_bookings[nights])
+
+Potential Revenue =
+SUMX(
+    fact_bookings,
+    fact_bookings[daily_rate] * fact_bookings[nights]
+)
+
+Total Booked Nights =
+SUM(fact_bookings[nights])
+
+Average Daily Rate (ADR) =
+DIVIDE([Potential Revenue], [Total Booked Nights], 0)
+
+Realised Revenue =
+CALCULATE(
+    SUMX(
+        fact_bookings,
+        fact_bookings[daily_rate] * fact_bookings[nights]
+    ),
+    fact_bookings[booking_status] <> "Cancelled"
+)
+
+Revenue Lost to Cancellations =
+CALCULATE(
+    SUMX(
+        fact_bookings,
+        fact_bookings[daily_rate] * fact_bookings[nights]
+    ),
+    fact_bookings[booking_status] = "Cancelled"
+)
+
+Overall Cancellation Rate (%) =
+CALCULATE(
+    [Cancellation Rate (%)],
+    ALL(fact_bookings),
+    ALL(dim_channel),
+    ALL(dim_date),
+    ALL(dim_guest),
+    ALL(dim_hotel),
+    ALL(dim_room_type)
+)
+
+Risk Lift vs Overall (pp) =
+[Cancellation Rate (%)] - [Overall Cancellation Rate (%)]
