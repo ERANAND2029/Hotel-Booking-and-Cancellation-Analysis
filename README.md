@@ -12,7 +12,7 @@ An industry-style end-to-end data analytics project built in **Python**, **Oracl
 - [x] **Phase 2: Data Generation** — Synthetic Star Schema CSVs (50,000 base bookings + 1,000 duplicate rows, seed=42)
 - [x] **Phase 3: Data Cleaning** — Standardized & validated datasets (`49,100` clean rows) + [Data Quality Report](reports/data_quality_report.md)
 - [x] **Phase 4: Oracle SQL** — Star schema DDL, load script, analytical views, and business queries (`JOIN`, `GROUP BY`, `CASE`, `LAG`)
-- [ ] **Phase 5: Analysis & Notebook** — KPI calculations, high-risk booking profile, matplotlib charts, and Jupyter notebook
+- [x] **Phase 5: Analysis & Notebook** — KPI calculations, high-risk profile (`81.57%` vs `34.97%` overall), 5 charts, and executed [EDA Notebook](notebooks/01_hotel_booking_analysis.ipynb)
 - [ ] **Phase 6: Power BI & Excel Cross-Checks** — Cross-check CSVs, DAX measures, and Power BI dashboard guide
 - [ ] **Phase 7: Tests & Final Polish** — Automated `pytest` suite, demo video script, and final `README.md`
 
