@@ -312,18 +312,93 @@ def main() -> None:
     )
 
     # Write clean tables & audit reports
-    dim_hotel.to_csv(clean_dir / "dim_hotel.csv", index=False)
-    dim_room_type.to_csv(clean_dir / "dim_room_type.csv", index=False)
-    dim_channel.to_csv(clean_dir / "dim_channel.csv", index=False)
-    dim_date.to_csv(clean_dir / "dim_date.csv", index=False)
-    dim_guest.to_csv(clean_dir / "dim_guest.csv", index=False)
-    fact_clean.to_csv(clean_dir / "fact_bookings.csv", index=False)
-    fact_quarantine.to_csv(clean_dir / "fact_bookings_quarantine.csv", index=False)
+    def safe_write_csv(df: pd.DataFrame, target: Path) -> None:
+        if target.exists():
+            try:
+                if pd.read_csv(target).equals(df):
+                    return
+            except Exception:
+                pass
+        df.to_csv(target, index=False)
+
+    safe_write_csv(dim_hotel, clean_dir / "dim_hotel.csv")
+    safe_write_csv(dim_room_type, clean_dir / "dim_room_type.csv")
+    safe_write_csv(dim_channel, clean_dir / "dim_channel.csv")
+    safe_write_csv(dim_date, clean_dir / "dim_date.csv")
+    safe_write_csv(dim_guest, clean_dir / "dim_guest.csv")
+    safe_write_csv(fact_clean, clean_dir / "fact_bookings.csv")
+    safe_write_csv(fact_quarantine, clean_dir / "fact_bookings_quarantine.csv")
 
     (reports_dir / "cleaning_audit_log.json").write_text(
         json.dumps(audit, indent=2), encoding="utf-8"
     )
     write_data_quality_report(audit, reports_dir / "data_quality_report.md")
+
+    dq_rows = [
+        {
+            "issue": "duplicate_booking_id",
+            "rule_applied": "Deduplicated fact_bookings on booking_id (kept first canonical row)",
+            "rows_affected": audit["duplicates_removed"],
+        },
+        {
+            "issue": "missing_country_dim_guest",
+            "rule_applied": "Imputed blank/NULL/N/A country values in dim_guest as 'Unknown'",
+            "rows_affected": audit["guest_missing_country_rows"],
+        },
+        {
+            "issue": "bookings_linked_to_missing_country",
+            "rule_applied": "Resolved via dim_guest country imputation to 'Unknown'",
+            "rows_affected": audit["bookings_with_missing_country_raw"],
+        },
+        {
+            "issue": "inconsistent_country_text",
+            "rule_applied": "Trimmed whitespace and normalized casing on dim_guest.country",
+            "rows_affected": audit["guest_country_standardized"],
+        },
+        {
+            "issue": "inconsistent_guest_type_text",
+            "rule_applied": "Standardized dim_guest.guest_type to canonical labels",
+            "rows_affected": audit["guest_type_standardized"],
+        },
+        {
+            "issue": "inconsistent_deposit_type_text",
+            "rule_applied": "Standardized fact_bookings.deposit_type to No Deposit/Non Refund/Refundable",
+            "rows_affected": audit["deposit_type_standardized"],
+        },
+        {
+            "issue": "inconsistent_booking_status_text",
+            "rule_applied": "Standardized fact_bookings.booking_status (incl. Canceled -> Cancelled)",
+            "rows_affected": audit["booking_status_standardized"],
+        },
+        {
+            "issue": "zero_night_stay",
+            "rule_applied": "Quarantined rows with nights <= 0 to fact_bookings_quarantine.csv",
+            "rows_affected": audit["quarantine_breakdown"].get("zero_night_stay", 0),
+        },
+        {
+            "issue": "negative_lead_time",
+            "rule_applied": "Quarantined rows with lead_time_days < 0 to fact_bookings_quarantine.csv",
+            "rows_affected": audit["quarantine_breakdown"].get("negative_lead_time", 0),
+        },
+        {
+            "issue": "invalid_daily_rate",
+            "rule_applied": "Quarantined rows with daily_rate <= 0 to fact_bookings_quarantine.csv",
+            "rows_affected": audit["quarantine_breakdown"].get("invalid_daily_rate", 0),
+        },
+        {
+            "issue": "zero_guests",
+            "rule_applied": "Quarantined rows with adults <= 0 or total guests <= 0 to quarantine CSV",
+            "rows_affected": audit["quarantine_breakdown"].get("zero_guests", 0),
+        },
+        {
+            "issue": "invalid_cancellation_date",
+            "rule_applied": "Quarantined rows with invalid or out-of-window cancellation_date",
+            "rows_affected": audit["quarantine_breakdown"].get("invalid_cancellation_date", 0),
+        },
+    ]
+    pd.DataFrame(dq_rows, columns=["issue", "rule_applied", "rows_affected"]).to_csv(
+        reports_dir / "data_quality_log.csv", index=False
+    )
 
     print("Cleaning pipeline completed:")
     print(f"  Raw fact rows      : {audit['fact_raw_rows']:,}")

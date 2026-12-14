@@ -1,0 +1,13 @@
+issue,rule_applied,rows_affected
+duplicate_booking_id,Deduplicated fact_bookings on booking_id (kept first canonical row),1000
+missing_country_dim_guest,Imputed blank/NULL/N/A country values in dim_guest as 'Unknown',600
+bookings_linked_to_missing_country,Resolved via dim_guest country imputation to 'Unknown',1529
+inconsistent_country_text,Trimmed whitespace and normalized casing on dim_guest.country,891
+inconsistent_guest_type_text,Standardized dim_guest.guest_type to canonical labels,800
+inconsistent_deposit_type_text,Standardized fact_bookings.deposit_type to No Deposit/Non Refund/Refundable,1276
+inconsistent_booking_status_text,Standardized fact_bookings.booking_status (incl. Canceled -> Cancelled),1273
+zero_night_stay,Quarantined rows with nights <= 0 to fact_bookings_quarantine.csv,500
+negative_lead_time,Quarantined rows with lead_time_days < 0 to fact_bookings_quarantine.csv,120
+invalid_daily_rate,Quarantined rows with daily_rate <= 0 to fact_bookings_quarantine.csv,120
+zero_guests,Quarantined rows with adults <= 0 or total guests <= 0 to quarantine CSV,80
+invalid_cancellation_date,Quarantined rows with invalid or out-of-window cancellation_date,80
