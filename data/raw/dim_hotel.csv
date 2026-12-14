@@ -1,0 +1,7 @@
+hotel_id,hotel_name,hotel_type,city,hotel_country,star_rating,total_rooms
+1,Grand Metro City Hotel,City Hotel,Mumbai,India,5,320
+2,Urban Crest Inn,City Hotel,Bengaluru,India,4,240
+3,Capital Business Suites,City Hotel,New Delhi,India,4,210
+4,Azure Bay Resort,Resort Hotel,Goa,India,5,280
+5,Emerald Hills Retreat,Resort Hotel,Jaipur,India,4,190
+6,Coral Cove Villas,Resort Hotel,Kochi,India,3,150
