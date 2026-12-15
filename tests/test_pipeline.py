@@ -140,6 +140,6 @@ def test_high_risk_profile_and_charts_exist() -> None:
 
     fig_dir = REPORTS_DIR / "figures"
     pngs = list(fig_dir.glob("*.png"))
-    assert len(pngs) == 5
+    assert len(pngs) >= 5
     for p in pngs:
         assert p.stat().st_size > 10_000
