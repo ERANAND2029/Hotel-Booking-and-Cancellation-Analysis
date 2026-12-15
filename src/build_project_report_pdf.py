@@ -35,6 +35,7 @@ ROLL_NO = "2500321530026"
 PROGRAM = "B.Tech — AIML (Second Year)"
 LIVE_DASHBOARD_URL = "https://hotel-booking-and-cancellation-analysis-1.onrender.com/"
 GITHUB_REPO_URL = "https://github.com/ERANAND2029/Hotel-Booking-and-Cancellation-Analysis"
+DEMO_VIDEO_URL = "https://youtu.be/N2XTGdm8vu0"
 
 NAVY = colors.HexColor("#0F172A")
 BLUE = colors.HexColor("#1E3A8A")
@@ -273,10 +274,11 @@ def build_pdf() -> Path:
         [
             [Paragraph("<b>LIVE PROJECT LINKS (CLICKABLE)</b>", ParagraphStyle("LH", fontName="Helvetica-Bold", fontSize=9.5, textColor=colors.white))],
             [Paragraph(f'<b>1. Live Interactive Dashboard (Render):</b> <link href="{LIVE_DASHBOARD_URL}" color="#0284C7"><u>{LIVE_DASHBOARD_URL}</u></link>', link_style)],
-            [Paragraph(f'<b>2. GitHub Repository (Full Code &amp; Docs):</b> <link href="{GITHUB_REPO_URL}" color="#0284C7"><u>{GITHUB_REPO_URL}</u></link>', link_style)],
-            [Paragraph(f'<b>3. EDA Notebook:</b> <link href="{GITHUB_REPO_URL}/blob/main/notebooks/01_hotel_booking_analysis.ipynb" color="#0284C7"><u>notebooks/01_hotel_booking_analysis.ipynb</u></link>', link_style)],
-            [Paragraph(f'<b>4. Oracle SQL &amp; SQLite Scripts:</b> <link href="{GITHUB_REPO_URL}/tree/main/sql" color="#0284C7"><u>sql/ (01_create_tables.sql – 04_business_queries.sql, schema.sql, queries.sql)</u></link>', link_style)],
-            [Paragraph(f'<b>5. Power BI Guide &amp; Excel Workbook:</b> <link href="{GITHUB_REPO_URL}/tree/main/powerbi" color="#0284C7"><u>powerbi/</u></link> &amp; <link href="{GITHUB_REPO_URL}/blob/main/reports/hotel_booking_crosscheck.xlsx" color="#0284C7"><u>reports/hotel_booking_crosscheck.xlsx</u></link>', link_style)],
+            [Paragraph(f'<b>2. Demo Video Walkthrough (YouTube):</b> <link href="{DEMO_VIDEO_URL}" color="#0284C7"><u>{DEMO_VIDEO_URL}</u></link>', link_style)],
+            [Paragraph(f'<b>3. GitHub Repository (Full Code &amp; Docs):</b> <link href="{GITHUB_REPO_URL}" color="#0284C7"><u>{GITHUB_REPO_URL}</u></link>', link_style)],
+            [Paragraph(f'<b>4. EDA Notebook:</b> <link href="{GITHUB_REPO_URL}/blob/main/notebooks/01_hotel_booking_analysis.ipynb" color="#0284C7"><u>notebooks/01_hotel_booking_analysis.ipynb</u></link>', link_style)],
+            [Paragraph(f'<b>5. Oracle SQL &amp; SQLite Scripts:</b> <link href="{GITHUB_REPO_URL}/tree/main/sql" color="#0284C7"><u>sql/ (01_create_tables.sql – 04_business_queries.sql, schema.sql, queries.sql)</u></link>', link_style)],
+            [Paragraph(f'<b>6. Power BI Guide &amp; Excel Workbook:</b> <link href="{GITHUB_REPO_URL}/tree/main/powerbi" color="#0284C7"><u>powerbi/</u></link> &amp; <link href="{GITHUB_REPO_URL}/blob/main/reports/hotel_booking_crosscheck.xlsx" color="#0284C7"><u>reports/hotel_booking_crosscheck.xlsx</u></link>', link_style)],
         ],
         colWidths=[17.4 * cm],
     )
@@ -538,7 +540,8 @@ def build_pdf() -> Path:
         "<b>Automated Re-confirmation:</b> Trigger automated guest reminders 14–21 days before arrival for long-lead <code>No Deposit</code> reservations to recover room inventory early.",
         "<b>Channel Mix Optimization:</b> Promote <code>Direct</code> (25.62% cancel rate) and <code>Corporate</code> (23.19% cancel rate) channels through loyalty perks to reduce dependency on high-cancellation OTAs.",
         "<b>Live Interactive Exploration:</b> Explore all filters dynamically on the deployed Render dashboard: "
-        f'<link href="{LIVE_DASHBOARD_URL}" color="#0284C7"><u>{LIVE_DASHBOARD_URL}</u></link>.',
+        f'<link href="{LIVE_DASHBOARD_URL}" color="#0284C7"><u>{LIVE_DASHBOARD_URL}</u></link> '
+        f'(Demo Video: <link href="{DEMO_VIDEO_URL}" color="#0284C7"><u>{DEMO_VIDEO_URL}</u></link>).',
     ]
     for rec in recs:
         story.append(Paragraph(f"• {rec}", bullet))
