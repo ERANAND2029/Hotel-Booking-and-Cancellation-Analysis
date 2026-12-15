@@ -48,12 +48,16 @@ Hotel-Booking-and-Cancellation-Analysis/
 ├── docs/             # Problem statement, KPIs, Synopsis, SRS, Data Dictionary
 ├── notebooks/        # Executed Jupyter Notebook (01_hotel_booking_analysis.ipynb)
 ├── powerbi/          # DAX measures (dax_measures.dax) & Power BI build guide
-├── reports/          # Data quality log/report, SQL query CSVs, test_results.csv, 5 PNG figures
+├── reports/          # Data quality log/report, SQL CSVs, Excel workbook, test_results.csv, 5 PNGs
 ├── sql/              # Oracle SQL scripts (01–04) + SQLite schema.sql & queries.sql
-├── src/              # Python pipeline scripts (generate, clean, sqlite_pipeline, analyze, crosscheck)
+├── src/              # Python pipeline scripts (generate, clean, sqlite_pipeline, analyze, crosscheck, excel)
 ├── tests/            # Automated pytest verification suite (test_pipeline.py, conftest.py)
+├── .streamlit/       # Streamlit server & dark theme configuration
 ├── open_dashboard.bat # Windows one-click launcher for Streamlit dashboard, notebook, and tests
-└── requirements.txt  # Python dependencies
+├── Procfile          # Web process command for Render / PaaS deployment
+├── render.yaml       # Render Blueprint specification for one-click GitHub deploy
+├── requirements.txt  # Core & Render deployment dependencies
+└── requirements-dev.txt # Optional Jupyter Notebook dependency
 ```
 
 ---
@@ -61,7 +65,7 @@ Hotel-Booking-and-Cancellation-Analysis/
 ## How to Run End-to-End
 
 ```powershell
-# 0. Install Python dependencies
+# 0. Install Python dependencies (use requirements-dev.txt if running Jupyter locally)
 pip install -r requirements.txt
 
 # 1. Generate synthetic raw dataset (seed = 42)
@@ -76,17 +80,30 @@ python src/run_sqlite_pipeline.py
 # 4. Compute KPIs, generate charts, and write Insights Summary
 python src/analyze_bookings.py
 
-# 5. Reconcile Python KPIs vs. SQL query outputs (42 checks)
+# 5. Reconcile Python KPIs vs. SQL query outputs (42 checks) & build Excel workbook
 python src/excel_crosscheck.py
+python src/build_excel_workbook.py
 
 # 6. Run automated pytest verification suite & generate reports/test_results.csv
 pytest -v tests/test_pipeline.py
 
-# 7. Launch interactive Streamlit dashboard
+# 7. Launch interactive Streamlit dashboard (or double-click open_dashboard.bat)
 streamlit run app/streamlit_app.py
 ```
+
+---
+
+## Deploy on Render (from GitHub)
+
+This repository includes `render.yaml`, `Procfile`, and `.streamlit/config.toml`.
+- **Option A (Recommended — Blueprint):** On Render, click **New + -> Blueprint**, connect this GitHub repo, and Render will automatically apply `render.yaml`.
+- **Option B (Existing Web Service):** In Render Service **Settings -> Build & Deploy**, set:
+  - **Build Command:** `pip install -r requirements.txt`
+  - **Start Command:** `streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
+
+---
 
 ### Manual Steps Required (Local GUI / Database Tools)
 1. **Oracle SQL:** Run `sql/01_create_tables.sql`, import `data/clean/*.csv` per `sql/02_load_data.sql`, and execute `sql/03_create_views.sql` and `sql/04_business_queries.sql` in Oracle SQL*Plus / SQL Developer.
 2. **Power BI Desktop:** Follow `powerbi/POWERBI_BUILD_GUIDE.md` using `data/clean/*.csv` and `powerbi/dax_measures.dax` to save `powerbi/hotel_booking_dashboard.pbix`.
-3. **Excel Verification:** Follow `reports/excel_crosscheck_guide.md` in Microsoft Excel to manually cross-check PivotTable totals against `reports/kpi_overall.csv`.
+3. **Excel Verification:** Open `reports/hotel_booking_crosscheck.xlsx` or follow `reports/excel_crosscheck_guide.md` in Microsoft Excel to manually inspect live formula totals.
