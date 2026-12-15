@@ -1,9 +1,9 @@
 test_id,test_case,status,duration_sec,details
-TC-01,test_raw_defects_injected,PASS,0.1948,Passed
-TC-02,test_cleaning_audit_and_data_quality_log,PASS,0.0181,Passed
-TC-03,test_clean_uniqueness_and_constraints,PASS,0.2019,Passed
-TC-04,test_zero_orphan_foreign_keys,PASS,0.2183,Passed
-TC-05,test_adr_from_non_cancelled_only,PASS,0.1832,Passed
-TC-06,test_lead_time_band_monotonic_risk,PASS,0.0021,Passed
-TC-07,test_sqlite_schema_and_7_query_outputs,PASS,0.0306,Passed
-TC-08,test_high_risk_profile_and_charts_exist,PASS,0.0008,Passed
+TC-01,test_raw_defects_injected,PASS,0.1703,Passed
+TC-02,test_cleaning_audit_and_data_quality_log,PASS,0.0083,Passed
+TC-03,test_clean_uniqueness_and_constraints,PASS,0.175,Passed
+TC-04,test_zero_orphan_foreign_keys,PASS,0.1692,Passed
+TC-05,test_adr_from_non_cancelled_only,PASS,0.1681,Passed
+TC-06,test_lead_time_band_monotonic_risk,PASS,0.0019,Passed
+TC-07,test_sqlite_schema_and_7_query_outputs,PASS,0.0116,Passed
+TC-08,test_high_risk_profile_and_charts_exist,PASS,0.0007,Passed
